@@ -1,0 +1,10 @@
+{
+  "name": "Kotten städar – sortera skräpet",
+  "short_name": "Kotten städar",
+  "lang": "sv",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f3f0e3",
+  "theme_color": "#2f7d4f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

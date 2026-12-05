@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar and #start). -->
+  <title>Kotten städar – sortera skräpet</title>
+  <meta name="description" content="Städa skogen, sortera skräpet i rätt tunna, se vad som blir jord och gör nytt av gammalt – med Kotten. För förskolan, 3–5 år.">
+  <meta name="theme-color" content="#2f7d4f">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Start: four pictures, one per game. Nothing to read: Kotten says it. -->
+    <section class="screen" id="start">
+      <div class="start-top">
+        <button class="kotten-big" id="hello" type="button" aria-label="Kotten säger hej">
+          <img src="kotten/hej.svg" alt="">
+        </button>
+        <div class="start-tools">
+          <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+        </div>
+      </div>
+      <h1 id="title">Kotten städar</h1>
+      <div class="games" id="games"></div>
+      <!-- For the adult -->
+      <details class="adult">
+        <summary>För vuxna</summary>
+        <p><b>Vad barnet övar.</b> Appen följer Lpfö 18, förskolans läroplan. Barnet får utveckla</p>
+        <ul>
+          <li>förståelse för hur våra val i vardagen kan bidra till en <b>hållbar utveckling</b> – att inte skräpa ner, att sortera och att använda saker igen,</li>
+          <li>förståelse för <b>naturens kretslopp</b> – att mat och löv blir ny jord, men att plast, glas och metall inte blir det,</li>
+          <li><b>omsorg om och respekt för naturen</b> – det som hör till skogen får ligga kvar.</li>
+        </ul>
+        <p><b>Fyra lekar</b>, fem uppgifter i varje: <i>Städa skogen</i> (dra skräpet till påsen, låt kottar, löv och stenar ligga), <i>Sortera</i> (matavfall, papper, plast och glas – och en bonus: batteri eller burk med pant), <i>Vad blir jord?</i> (komposten) och <i>Gammalt blir nytt</i> (återbruk). Allt läses upp; barnet behöver inte kunna läsa. Det går att dra eller trycka.</p>
+        <p><b>Prata om det tillsammans</b></p>
+        <ul>
+          <li>Gå ut och plocka skräp. Vad hör till skogen, och vad har någon glömt?</li>
+          <li>Titta på kärlen hemma eller på förskolan. Färgerna skiljer sig mellan kommuner – bilden och ordet visar vad som ska i. Burkar och flaskor med pant lämnas i affären, batterier i batteriholken.</li>
+          <li>Lägg ett äppelskrutt och en plastbit i en kruka med jord. Titta efter några veckor: vad hände?</li>
+        </ul>
+        <p>Inget sparas utom vilka lekar barnet har spelat, och det bara på den här enheten. Inga konton, ingen reklam.</p>
+        <p>Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. Bilder: Shipholm draw. Kotten: Skolappar.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- A game: the bar, the play area, Kotten -->
+    <section class="screen" id="play" hidden>
+      <header class="bar">
+        <div class="progress" id="progress" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"></div>
+        <button class="icon-button" id="speak" type="button" aria-label="Säg igen">🗣️</button>
+        <button class="icon-button" id="sound2" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+        <button class="icon-button" id="home" type="button" aria-label="Till början">🏠</button>
+      </header>
+      <div class="stage" id="stage"></div>
+      <footer class="foot">
+        <button class="kotten-small" id="kotten-btn" type="button" aria-label="Kotten säger det igen"><img id="kotten" src="kotten/vantar.svg" alt=""></button>
+        <p class="caption" id="caption" aria-live="polite"></p>
+      </footer>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, the things the child handled, and one way on -->
+    <section class="screen" id="done" hidden>
+      <div class="party" id="party" aria-hidden="true"></div>
+      <img class="kotten-cheer" src="kotten/jublar.svg" alt="Kotten jublar">
+      <h2>Bra jobbat!</h2>
+      <div class="collection" id="collection" aria-label="Det du har tagit hand om"></div>
+      <div class="done-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻ <span>En gång till</span></button>
+        <button class="secondary" id="home2" type="button" aria-label="Välj en annan lek">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

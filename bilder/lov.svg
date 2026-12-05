@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<path d="M150 40 C220 70 250 150 210 210 C190 240 160 250 150 252 C140 250 110 240 90 210 C50 150 80 70 150 40z" fill="#e8a33a" stroke="#2b2b33" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 50 V290" fill="none" stroke="#2b2b33" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 110 l-40 -26 M150 110 l40 -26 M150 160 l-52 -30 M150 160 l52 -30 M150 210 l-42 -28 M150 210 l42 -28" fill="none" stroke="#2b2b33" stroke-width="5" stroke-linecap="round"/>
+</svg>
